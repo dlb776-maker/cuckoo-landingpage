@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    { "source": "/muser", "destination": "/", "permanent": false },
+    { "source": "/muser/:path*", "destination": "/user/:path*", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/user", "destination": "/user.html" },
+    { "source": "/user/", "destination": "/user.html" },
+    { "source": "/user/product_detail", "has": [{ "type": "query", "key": "product_no", "value": "(?<no>[0-9]{6}-[0-9]+)" }], "destination": "/user/product_detail%3Fproduct_no=:no.html" },
+    { "source": "/user/product_list", "has": [{ "type": "query", "key": "category_no", "value": "(?<cat>[0-9]+)" }], "destination": "/user/product_list/run/category_no/:cat.html" },
+    { "source": "/user/review", "has": [{ "type": "query", "key": "cate_no", "value": "(?<cat>[0-9]+)" }], "destination": "/user/review%3Fcate_no=:cat.html" },
+    { "source": "/user/(.*)/", "destination": "/user/$1.html" },
+    { "source": "/user/(.*)", "destination": "/user/$1.html" }
+  ]
+}
