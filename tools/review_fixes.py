@@ -33,6 +33,8 @@ RULES = [
     (r'', re.compile(r'href="[^"]*"(?=[^>]*>\s*<img src="[^"]*1586141009_ltb4qhWM_bottombann\.jpg")'), 'href="/user/product_list/run/category_no/10.html"'),
     (r'', re.compile(r'href="javascript:f_free_request\(\);"(?= class="dcBtnMore">더보기)'), 'href="/user/sub3010.html"'),
     (r'', re.compile(r'href="/user/sub3011\.html"(?=[^>]*>\s*무료상담 신청현황)'), 'href="/user/sub3010.html"'),
+    # board attachments are saved without an extension; name the download as the link text does
+    (r'user/board/view', re.compile(r'<a href="([^"]*download/board_cd/[^"]*)">([^<:]+?) : '), r'<a href="\1" download="\2">\2 : '),
     # main page tabs called sliders that may not exist yet
     (r'', re.compile(r'(?<!try \{ )(slider_20190400(?:09|10))\.reloadSlider\(\);'), r'try { \1.reloadSlider(); } catch (e) {}'),
 ]
