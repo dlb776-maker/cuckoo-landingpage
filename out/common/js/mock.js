@@ -4,7 +4,7 @@
   $.post = function (url, data, cb, type) {
     var ep = String(url).split('?')[0].split('/').pop();
     var d = $.Deferred();
-    if (READ.indexOf(ep) < 0) { location.href = '/404'; return d.promise(); }
+    if (READ.indexOf(ep) < 0) { location.href = '/user/sub3010.html'; return d.promise(); }  // writes need the server: offer the consultation page
     data = data || {};
     var k = Object.keys(data).sort().map(function (a) { return a + '=' + data[a]; }).join('&');
     var url2 = '/mock/' + ep + '/' + encodeURIComponent(encodeURIComponent(k)) + '.json';
@@ -14,12 +14,15 @@
   };
 })(jQuery);
 
-/* Consultation/order popups need the backend; their URL is rewritten to /404, so go there instead of a stuck iframe. */
+/* Consultation/order popups need the backend; their URL is rewritten to /404, so open the consultation form instead of a stuck iframe. */
 jQuery(function ($) {
   var cb = $.colorbox;
   if (!cb) return;
   $.colorbox = $.extend(function (o) {
-    if (o && String(o.href || '').indexOf('/404') === 0) { location.href = '/404'; return; }
+    if (o && String(o.href || '').indexOf('/404') === 0) {  // consult.js normally intercepts these buttons first
+      if (window.f_free_request) window.f_free_request(); else location.href = '/user/sub3010.html';
+      return;
+    }
     return cb.apply(this, arguments);
   }, cb);
 });

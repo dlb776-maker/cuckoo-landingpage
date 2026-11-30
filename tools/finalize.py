@@ -7,7 +7,7 @@ SITE = 'https://www.cuckoo-rentalmall.co.kr'
 PHONE = '070-8652-7471'
 
 # Pages/endpoints that need the original backend
-BLOCK = re.compile(r"^/user/(sub3011/|login|logout|join|member|main/edit_request|cs_review|product_search|product_detail/(ajax_mms_send|ajax_rev_date_change|ajax_rev_input_html|ajax_ord_input_html)|prod_sms|.*ajsx|admin)|^/admin|^/user/sub4020/|^/user/sub4015/")
+BLOCK = re.compile(r"^/user/(sub3010/|sub3011/|login|logout|join|member|main/edit_request|cs_review|product_search|product_detail/(ajax_mms_send|ajax_rev_date_change|ajax_rev_input_html|ajax_ord_input_html)|prod_sms|.*ajsx|admin)|^/admin|^/user/sub4020/|^/user/sub4015/")
 
 FOOTER = '''<p class="dcAddr02">
               주식회사 파이브스톤 &nbsp; / &nbsp; 06568 &nbsp; 서울 서초구 동광로12가길 3 5층 (방배동, 인재빌딩)<br/>
@@ -54,7 +54,7 @@ FIXES = [
     (re.compile(r'href="[^"]*"(?=[^>]*>\s*<img src="[^"]*1586224098_OKiyfTdS_eventbanne\.jpg")'), 'href="/user/product_list/run/category_no/23.html"'),  # 1+1 패키지
     (re.compile(r'href="[^"]*"(?=[^>]*>\s*<img src="[^"]*1586141009_ltb4qhWM_bottombann\.jpg")'), 'href="/user/sub4020.html"'),  # 단체 할인
     (re.compile(r'href="[^"]*"(?=[^>]*>\s*<img src="[^"]*1659081972_L6KNSslv_topbanner1\.jpg")'), 'href="javascript:f_free_request();"'),  # 상담바로신청
-    (re.compile(r'href="javascript:f_free_request\(\);"(?=[^>]*>\s*무료상담 신청현황)'), 'href="/user/sub3011.html"'),
+    (re.compile(r'href="(?:javascript:f_free_request\(\);|/user/sub3010\.html)"(?=[^>]*>\s*무료상담 신청현황)'), 'href="/user/sub3011.html"'),
     (re.compile(r'<li class="dcFixBottom04"><a href="/404"[^>]*>관리자 로그인</a></li>'), ''),
     # Falomo partnership ended: banner slide and its pager tab
     (re.compile(r'<li><a [^>]*>\s*<img src="[^"]*1662531938_SdNIYOpc_main05\.jpg"[^>]*/></a></li>'), ''),
@@ -88,8 +88,8 @@ def local_path(path):
     return None
 
 def href_for(path):
-    if re.match(r'/user/sub3010(?:[/?]|$)', path):
-        return 'javascript:f_free_request();'  # the consultation form (tools/consult.js) replaces the server page
+    if re.match(r'/user/sub3010(?:\?|$)', path):
+        return '/user/sub3010.html'  # static copy of the page (tools/sub3010.html); its form goes through tools/consult.js
     if BLOCK.search(path):
         return '/404'
     lp = local_path(path)
@@ -132,10 +132,11 @@ STUBS = ('<script>window.kakaoPixel=function(){return new Proxy({},{get:function
          'window.wcs=new Proxy({},{get:function(){return function(){};}});window.wcs_add={};window.wcs_do=function(){};'
          'window.gtag=function(){};</script>')
 
-def transform(s):
+def transform(s, page=True):
     for t in TRACKERS:
         s = t.sub('', s)
-    s = re.sub(r'(<head[^>]*>)', lambda m: m[1] + STUBS, s, count=1)
+    if page:  # not for .js/.css that merely contain the text '<head>'
+        s = re.sub(r'(<head[^>]*>)', lambda m: m[1] + STUBS, s, count=1)
     s = re.sub(r"https?://(?:www\.)?cuckoo-rentalmall\.co\.kr(?=[\"'])", '/', s)
     s = ABS.sub(fix_url, s)
     s = ROOTREL.sub(fix_url, s)
@@ -160,7 +161,8 @@ def transform(s):
         s = s.replace(a, b)
     for a, b in FIXES:
         s = a.sub(b, s)
-    s = s.replace('</body>', '<script src="/common/js/consult.js"></script><script src="/common/js/catalog.js"></script>\n</body>', 1)
+    if page:
+        s = s.replace('</body>', '<script src="/common/js/consult.js"></script><script src="/common/js/catalog.js"></script>\n</body>', 1)
     return s
 
 if os.path.exists(DST):
@@ -195,10 +197,12 @@ for d, _, fs in os.walk(DST):
         if f.endswith(('.html', '.css', '.js', '.json')):
             p = os.path.join(d, f)
             s = open(p, encoding='utf-8', errors='surrogateescape').read()
-            t = transform(s)
+            t = transform(s, f.endswith('.html'))
             if t != s:
                 open(p, 'w', encoding='utf-8', errors='surrogateescape').write(t)
                 n += 1
 print('files changed', n)
+import review_fixes  # second review round: tools/review_fixes.py
+print('review fixes: changed %d files, removed %d' % review_fixes.apply(DST))
 for k, v in sorted(unresolved.items(), key=lambda x: -x[1]):
     print('UNRESOLVED', v, k)

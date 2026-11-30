@@ -9,8 +9,16 @@
     var m = ul && ul.getAttribute('onclick').match(/product_no=([0-9]{6}-[0-9]+)/);
     return m ? m[1] : '';
   }
-  function price(el) { var k = el.querySelector('.prod_kum'); var m = k && k.textContent.match(/월\s*([0-9,]+)/); return m ? num(m[1]) : 0; }
+  function price(el) {  // products sold outright show 일시불가 instead of a monthly fee; the original sorts those by the full price
+    var k = el.querySelector('.prod_kum'), t = k ? k.textContent : '';
+    var m = t.match(/월\s*([0-9,]+)/) || t.match(/일시불가\s*([0-9,]+)/);
+    return m ? num(m[1]) : 0;
+  }
   function sales(el) { var m = el.textContent.match(/누적구매\s*([0-9,]+)/); return m ? num(m[1]) : 0; }
+
+  // The original site's order per category and sort. Equal prices or purchase counts are ordered the way the original orders them.
+  var RANK = {};
+  fetch('/common/js/sort_order.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (d) { RANK = d; }, function () {});
 
   function items(wrap) { return Array.prototype.slice.call(wrap.querySelectorAll(':scope > .prod_list')); }
 
@@ -27,7 +35,10 @@
       price_amt2: function (a, b) { return price(b) - price(a); }
     }[name];
     if (!by) return;
-    list.sort(function (a, b) { return by(a, b) || a.dataset.order - b.dataset.order; }).forEach(function (el) { wrap.appendChild(el); });
+    var cat = location.pathname === SEARCH ? '' : (document.getElementById('category_no') || {}).value;
+    var rank = (RANK[cat] || {})[name] || [];
+    function pos(el) { var i = rank.indexOf(keyOf(el)); return i < 0 ? rank.length : i; }  // a product the original doesn't list goes last among its equals
+    list.sort(function (a, b) { return by(a, b) || pos(a) - pos(b) || a.dataset.order - b.dataset.order; }).forEach(function (el) { wrap.appendChild(el); });
     var lis = document.querySelectorAll('.list_sort li');
     Array.prototype.forEach.call(lis, function (li) {
       li.className = (li.getAttribute('onclick') || '').indexOf("'" + name + "'") > 0 ? 'sort_on' : '';
@@ -93,6 +104,20 @@
       if (cnt) cnt.innerHTML = '검색결과 <span style="color:#ff9900">' + found.length + ' 건 </span>';
     });
   }
+
+  // "오늘까지 반값특가" block on product pages: the server printed today's date there; the saved copy froze the crawl date
+  function today() {
+    var d = new Date(), e = document.querySelector('.breath');
+    if (e && /단, 하루만!/.test(e.textContent)) e.textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + '일월화수목금토'.charAt(d.getDay()) + ') 단, 하루만!';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', today); else today();
+
+  // a list with a single product has nothing to sort: the buttons only looked broken
+  function loneList() {
+    var w = document.querySelector('.ProdListWrap'), bar = document.querySelector('.list_sort');
+    if (w && bar && location.pathname !== SEARCH && items(w).length < 2) bar.style.display = 'none';
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', loneList); else loneList();
 
   if (location.pathname === SEARCH) {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runSearch); else runSearch();

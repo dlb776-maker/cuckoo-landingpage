@@ -729,7 +729,7 @@ if (typeof(COMMON_JS) == 'undefined')
 
       win=window.open("","image_window",settings);
       win.document.open();
-      win.document.write ("<html><head><script>window.kakaoPixel=function(){return new Proxy({},{get:function(){return function(){};}});};window.wcs=new Proxy({},{get:function(){return function(){};}});window.wcs_add={};window.wcs_do=function(){};window.gtag=function(){};</script> \n<meta http-equiv='imagetoolbar' CONTENT='no'> \n<meta http-equiv='content-type' content='text/html; charset=utf-8'>\n");
+      win.document.write ("<html><head> \n<meta http-equiv='imagetoolbar' CONTENT='no'> \n<meta http-equiv='content-type' content='text/html; charset=utf-8'>\n");
       var size = "이미지 사이즈 : "+w+" x "+h;
       win.document.write ("<title>"+size+"</title> \n");
       if(w >= screen.width || h >= screen.height) {
@@ -743,8 +743,7 @@ if (typeof(COMMON_JS) == 'undefined')
       win.document.write ("</head> \n");
       win.document.write ("<body leftmargin=0 topmargin=0 bgcolor=#dddddd style='cursor:arrow;'> \n");
       win.document.write ("<table width=100% height=100% cellpadding=0 cellspacing=0><tr><td align=center valign=middle><img src='"+img.src+"' width='"+w+"' height='"+h+"' border=0 class='dragme' "+click+"></td></tr></table>");
-      win.document.write ("<script src="/common/js/consult.js"></script><script src="/common/js/catalog.js"></script>
-</body></html>");
+      win.document.write ("</body></html>");
       win.document.close();
 
       if(parseInt(navigator.appVersion) >= 4){win.window.focus();}
