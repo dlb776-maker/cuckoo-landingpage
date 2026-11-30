@@ -81,6 +81,8 @@ def apply(root):
     for f in ('consult.js', 'catalog.js', 'mock.js', 'sort_order.json'):
         shutil.copyfile(os.path.join(HERE, f), os.path.join(root, 'common', 'js', f))
     shutil.copyfile(os.path.join(HERE, 'sub3010.html'), os.path.join(root, 'user', 'sub3010.html'))
+    # Vercel serves this folder: the original site's address forms (no .html, ?query, /muser) map onto the saved files
+    shutil.copyfile(os.path.join(HERE, 'vercel.json'), os.path.join(root, 'vercel.json'))
     # review lists: '+ 더보기' and the photo open a saved popup page; most reviews have none saved and showed the 준비 중 page
     pd = os.path.join(root, 'user', 'product_detail')
     have = set(re.findall(r'review_no=([0-9-]+)', ' '.join(os.listdir(pd))))
