@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>이미지 보기 | 쿠쿠홈시스</title>
+<style>html,body{margin:0;padding:0;background:#fff;text-align:center}img{max-width:100%;height:auto;cursor:pointer}</style>
+</head>
+<body>
+<img id="img" alt="">
+<script>
+// Stands in for the server's /user/board/img_view?img_url=...: shows the image the board page asked to enlarge.
+(function () {
+  var q = new URLSearchParams(location.search).get('img_url') || '';
+  var u;
+  try { u = new URL(q, document.referrer || location.href); } catch (e) { return; }
+  if (u.origin !== location.origin) return;  // only this site's own images
+  var img = document.getElementById('img');
+  img.src = u.href;
+  img.onclick = function () { if (parent && parent.jQuery && parent.jQuery.colorbox) parent.jQuery.colorbox.close(); };
+})();
+</script>
+</body>
+</html>
