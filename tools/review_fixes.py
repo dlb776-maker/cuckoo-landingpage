@@ -25,8 +25,11 @@ RULES = [
     (r'product_detail', re.compile(r"url\('[^']*static\.skmagic\.com[^']*'\)"), 'none'),
     # our number is longer than the one the box was sized for and wrapped onto two lines
     (r'', re.compile(r'<p class="dcCusNumber">(?=070-8652-7471</p>)'), '<p class="dcCusNumber" style="font-size:33px;white-space:nowrap;letter-spacing:-1px">'),
-    # Links go where the original site sends them. The first round repointed several banners by its own judgement;
-    # only the two the reviewer named (쿠쿠패키지 -> 패키지, 인스퓨어 정수기 -> STEAM 100) and the 1+1 패키지 banner stay repointed.
+    # Links go where the original site sends them: the first round repointed several banners by its own judgement,
+    # and the owner wants every banner to behave as on the original.
+    (r'', re.compile(r'href="[^"]*"(?=[^>]*>\s*<img src="[^"]*1694051088_Mz6lxsE4_1main\.jpg")'), 'href="/user/product_list/run/category_no/35.html"'),
+    (r'', re.compile(r'href="[^"]*"(?=[^>]*>\s*<img src="[^"]*1586144459_fBxO0UnJ_topbanner0\.jpg")'), 'href="/user/product_list/run/category_no/10.html"'),
+    (r'', re.compile(r'href="[^"]*"(?=[^>]*>\s*<img src="[^"]*1586224098_OKiyfTdS_eventbanne\.jpg")'), 'href="/user/sub5011.html"'),
     (r'', re.compile(r'href="[^"]*"(?=[^>]*>\s*<img src="[^"]*1659081972_L6KNSslv_topbanner1\.jpg")'), 'href="/"'),
     (r'', re.compile(r'href="[^"]*"(?=[^>]*>\s*<img src="[^"]*(?:1586232128_I0ET6j3i_03\.png|1586232128_TkcRGBHg_05\.jpg|1622161551_5t04UrKS_topbanner0\.jpg|1662531938_zywxneoi_main03\.jpg)")'), 'href="/user/sub3010.html"'),
     (r'', re.compile(r'href="[^"]*"(?=[^>]*>\s*<img src="[^"]*1694152758_CE1QylzL_5main\.jpg")'), 'href="/user/product_list/run/category_no/14.html"'),
@@ -62,6 +65,11 @@ def real(root, rel):
     return p if os.path.exists(p) or os.name != 'nt' else p.replace('?', '？')
 
 
+def real_new(root, rel):
+    """Path to write a file at; '?' becomes '？' on Windows."""
+    return os.path.join(root, *(rel.replace('?', '？') if os.name == 'nt' else rel).split('/'))
+
+
 def read(p):
     return open(p, encoding='utf-8', errors='surrogateescape').read()
 
@@ -83,6 +91,13 @@ def apply(root):
     for f in ('consult.js', 'catalog.js', 'mock.js', 'sort_order.json'):
         shutil.copyfile(os.path.join(HERE, f), os.path.join(root, 'common', 'js', f))
     shutil.copyfile(os.path.join(HERE, 'sub3010.html'), os.path.join(root, 'user', 'sub3010.html'))
+    # Pages synced from the original after the mirror was taken (three new products, two changed prices): the finished
+    # pages are kept in tools/pages, with '？' for '?' in their names, and replace whatever the mirror produced.
+    pages = os.path.join(HERE, 'pages')
+    for d, _, fs in os.walk(pages):
+        for f in fs:
+            rel = os.path.relpath(os.path.join(d, f), pages).replace(os.sep, '/').replace('？', '?')
+            shutil.copyfile(os.path.join(d, f), real_new(root, rel))
     # Vercel serves this folder: the original site's address forms (no .html, ?query, /muser) map onto the saved files
     shutil.copyfile(os.path.join(HERE, 'vercel.json'), os.path.join(root, 'vercel.json'))
     # the board's image zoom opened a server page; this static one shows the image instead
@@ -97,6 +112,10 @@ def apply(root):
         t = more.sub(lambda m: m[0] if (m[1] or m[2]) in have else '', s)
         if t != s:
             write(os.path.join(revs, f), t); changed += 1
+    # description images hosted on other servers that no longer load (tools/broken_images.txt): a missing picture is
+    # better than a broken-image box
+    gone = [u.strip() for u in open(os.path.join(HERE, 'broken_images.txt'), encoding='utf-8') if u.strip()]
+    dead_img = re.compile(r'''<img[^>]*?\ssrc=["'](?:%s)["'][^>]*>''' % '|'.join(re.escape(u) for u in gone), re.I)
     for d, _, fs in os.walk(root):
         for f in fs:
             p = os.path.join(d, f)
@@ -120,6 +139,8 @@ def apply(root):
             for where, pat, rep in RULES:
                 if where in rel:
                     t = pat.sub(rep, t)
+            if 'cuckoo.co.kr' in t or 'esmplus.com' in t:
+                t = dead_img.sub('', t)
             if t != s:
                 write(p, t); changed += 1
     return changed, removed

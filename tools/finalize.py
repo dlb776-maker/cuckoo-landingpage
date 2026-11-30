@@ -7,7 +7,7 @@ SITE = 'https://www.cuckoo-rentalmall.co.kr'
 PHONE = '070-8652-7471'
 
 # Pages/endpoints that need the original backend
-BLOCK = re.compile(r"^/user/(sub3010/|sub3011/|login|logout|join|member|main/edit_request|cs_review|product_search|product_detail/(ajax_mms_send|ajax_rev_date_change|ajax_rev_input_html|ajax_ord_input_html)|prod_sms|.*ajsx|admin)|^/admin|^/user/sub4020/|^/user/sub4015/")
+BLOCK = re.compile(r"^/user/(sub3011/|login|logout|join|member|main/edit_request|cs_review|product_search|product_detail/(ajax_mms_send|ajax_rev_date_change|ajax_rev_input_html|ajax_ord_input_html)|prod_sms|.*ajsx|admin)|^/admin|^/user/sub4020/|^/user/sub4015/")
 
 FOOTER = '''<p class="dcAddr02">
               주식회사 파이브스톤 &nbsp; / &nbsp; 06568 &nbsp; 서울 서초구 동광로12가길 3 5층 (방배동, 인재빌딩)<br/>
@@ -90,6 +90,8 @@ def local_path(path):
 def href_for(path):
     if re.match(r'/user/sub3010(?:\?|$)', path):
         return '/user/sub3010.html'  # static copy of the page (tools/sub3010.html); its form goes through tools/consult.js
+    if path.startswith('/user/sub3010/'):
+        return 'javascript:f_free_request();'  # the page's server endpoints (popup form, submit): tools/consult.js stands in
     if BLOCK.search(path):
         return '/404'
     lp = local_path(path)
