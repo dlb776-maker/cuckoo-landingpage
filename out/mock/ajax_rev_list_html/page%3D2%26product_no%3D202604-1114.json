@@ -1,12 +1,456 @@
 OK||
 
+
+
 <ul class="dcReviewList">
+
   <input type="hidden" name="page" id="page" value="2" />
 
+
+
+    <li>
+
+    <p style="width:80px;height:75px;background:#eee;border-radius: 50px;line-height:75px;text-align:center;margin-right:20px;margin-bottom:135px;">김*정</p>
+
+    <div class="dcReviewCon">
+
+      <p style="padding:10px 0;">친절하세요                  </p>
+
+      <p class="dcStarScore" style="float:left;margin-right:10px;">
+
+                <span class="dcIcoStar5"></span>아주좋아요
+
+              </p>
+
+      <p style="margin-bottom:10px;">
+
+        <span class="pc_wr_regist_dt_wrap">작성일 : 2026.12.08</span>
+
+
+
+
+
+        
+
+      </p>
+
+      <p style='margin-bottom:20px;'><span style='background:#f7f7f7;padding:5px 20px;border-radius:50px;'>선택한 약정 : 셀프관리_7년약정</span></p>      <div style="margin-bottom:10px;text-align:left">
+
+
+
+        <span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">제품만족</span>
+
+      </div>
+
+      <div >
+
+        <p class="dcText">상담부터 설치까지 일사천리로 진행돼서 편했어요. 기사님이 사용법도 하나하나 친절하게 알려주셨고요. 무엇보다 전해수 세척이랑 UV 살균 기능 덕분에 위생 걱정이 전혀 없네요.​</p>
+
+              </div>
+
+    </div>
+
+    <div class="dcThumb">
+
+          </div>
+
+  </li>
+
+    <li>
+
+    <p style="width:80px;height:75px;background:#eee;border-radius: 50px;line-height:75px;text-align:center;margin-right:20px;margin-bottom:135px;">조*리</p>
+
+    <div class="dcReviewCon">
+
+      <p style="padding:10px 0;">삶의 질이 올라가요                  </p>
+
+      <p class="dcStarScore" style="float:left;margin-right:10px;">
+
+                <span class="dcIcoStar5"></span>아주좋아요
+
+              </p>
+
+      <p style="margin-bottom:10px;">
+
+        <span class="pc_wr_regist_dt_wrap">작성일 : 2026.12.07</span>
+
+
+
+
+
+        
+
+      </p>
+
+      <p style='margin-bottom:20px;'><span style='background:#f7f7f7;padding:5px 20px;border-radius:50px;'>선택한 약정 : 셀프관리_5년약정</span></p>      <div style="margin-bottom:10px;text-align:left">
+
+
+
+        <span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">제품만족</span>
+
+      </div>
+
+      <div >
+
+        <p class="dcText">물 온도 조절이 진짜 디테일해요! 냉수 4단계, 온수 7단계라 라면 끓일 때나 미지근한 물 마실 때 딱 맞는 온도로 바로바로 출수돼서 삶의 질이 올라갔어용</p>
+
+              </div>
+
+    </div>
+
+    <div class="dcThumb">
+
+          </div>
+
+  </li>
+
+    <li>
+
+    <p style="width:80px;height:75px;background:#eee;border-radius: 50px;line-height:75px;text-align:center;margin-right:20px;margin-bottom:135px;">이*영</p>
+
+    <div class="dcReviewCon">
+
+      <p style="padding:10px 0;">만족스러워요                  </p>
+
+      <p class="dcStarScore" style="float:left;margin-right:10px;">
+
+                <span class="dcIcoStar5"></span>아주좋아요
+
+              </p>
+
+      <p style="margin-bottom:10px;">
+
+        <span class="pc_wr_regist_dt_wrap">작성일 : 2026.12.06</span>
+
+
+
+
+
+        
+
+      </p>
+
+      <p style='margin-bottom:20px;'><span style='background:#f7f7f7;padding:5px 20px;border-radius:50px;'>선택한 약정 : 셀프관리_7년약정</span></p>      <div style="margin-bottom:10px;text-align:left">
+
+
+
+        <span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">제품만족</span><span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">상담만족</span>
+
+      </div>
+
+      <div >
+
+        <p class="dcText">설치 기사님이 방문 전 연락부터 마무리 정리까지 너무 친절하셨어요. 제품 자체도 슬림하고 얼음 양이 많아서 가족들 모두 만족하며 매일 잘 쓰고 있습니다</p>
+
+              </div>
+
+    </div>
+
+    <div class="dcThumb">
+
+          </div>
+
+  </li>
+
+    <li>
+
+    <p style="width:80px;height:75px;background:#eee;border-radius: 50px;line-height:75px;text-align:center;margin-right:20px;margin-bottom:135px;">김*정</p>
+
+    <div class="dcReviewCon">
+
+      <p style="padding:10px 0;">편해요                  </p>
+
+      <p class="dcStarScore" style="float:left;margin-right:10px;">
+
+                <span class="dcIcoStar5"></span>아주좋아요
+
+              </p>
+
+      <p style="margin-bottom:10px;">
+
+        <span class="pc_wr_regist_dt_wrap">작성일 : 2026.12.05</span>
+
+
+
+
+
+        
+
+      </p>
+
+      <p style='margin-bottom:20px;'><span style='background:#f7f7f7;padding:5px 20px;border-radius:50px;'>선택한 약정 : 셀프관리_7년약정</span></p>      <div style="margin-bottom:10px;text-align:left">
+
+
+
+        <span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">제품만족</span><span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">상담만족</span>
+
+      </div>
+
+      <div >
+
+        <p class="dcText">상담할 때 꼼꼼하게 안내받아서 믿고 선택했는데 역시나 만족스럽네요. 초슬림 사이즈라 틈새 공간에 딱 맞고, 자동 살균 기능까지 있어 손이 안 가니 너무 편해요.​</p>
+
+              </div>
+
+    </div>
+
+    <div class="dcThumb">
+
+          </div>
+
+  </li>
+
+    <li>
+
+    <p style="width:80px;height:75px;background:#eee;border-radius: 50px;line-height:75px;text-align:center;margin-right:20px;margin-bottom:135px;">김*리</p>
+
+    <div class="dcReviewCon">
+
+      <p style="padding:10px 0;">자리차지 크게 안해서 좋아요                  </p>
+
+      <p class="dcStarScore" style="float:left;margin-right:10px;">
+
+                <span class="dcIcoStar5"></span>아주좋아요
+
+              </p>
+
+      <p style="margin-bottom:10px;">
+
+        <span class="pc_wr_regist_dt_wrap">작성일 : 2026.12.05</span>
+
+
+
+
+
+        
+
+      </p>
+
+      <p style='margin-bottom:20px;'><span style='background:#f7f7f7;padding:5px 20px;border-radius:50px;'>선택한 약정 : 셀프관리_7년약정</span></p>      <div style="margin-bottom:10px;text-align:left">
+
+
+
+        <span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">제품만족</span>
+
+      </div>
+
+      <div >
+
+        <p class="dcText">19cm 폭이 이렇게 체감이 클 줄 몰랐어요. 조리대 공간을 거의 안 차지해서 요리할 때 걸리적거림이 없네요. 슬림한데 얼음 용량까지 넉넉해서 일석이조예요.​</p>
+
+              </div>
+
+    </div>
+
+    <div class="dcThumb">
+
+          </div>
+
+  </li>
+
+    <li>
+
+    <p style="width:80px;height:75px;background:#eee;border-radius: 50px;line-height:75px;text-align:center;margin-right:20px;margin-bottom:135px;">이*욱</p>
+
+    <div class="dcReviewCon">
+
+      <p style="padding:10px 0;">고민한 시간이 아까움                  </p>
+
+      <p class="dcStarScore" style="float:left;margin-right:10px;">
+
+                <span class="dcIcoStar5"></span>아주좋아요
+
+              </p>
+
+      <p style="margin-bottom:10px;">
+
+        <span class="pc_wr_regist_dt_wrap">작성일 : 2026.12.05</span>
+
+
+
+
+
+        
+
+      </p>
+
+      <p style='margin-bottom:20px;'><span style='background:#f7f7f7;padding:5px 20px;border-radius:50px;'>선택한 약정 : 셀프관리_6년약정</span></p>      <div style="margin-bottom:10px;text-align:left">
+
+
+
+        <span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">제품만족</span>
+
+      </div>
+
+      <div >
+
+        <p class="dcText">슬림한 디자인에 얼음까지 완벽한 정수기! 왜 이제 바꿨나 싶음 </p>
+
+              </div>
+
+    </div>
+
+    <div class="dcThumb">
+
+          </div>
+
+  </li>
+
+    <li>
+
+    <p style="width:80px;height:75px;background:#eee;border-radius: 50px;line-height:75px;text-align:center;margin-right:20px;margin-bottom:135px;">김*훈</p>
+
+    <div class="dcReviewCon">
+
+      <p style="padding:10px 0;">시원한 물만 마시는데                  </p>
+
+      <p class="dcStarScore" style="float:left;margin-right:10px;">
+
+                <span class="dcIcoStar5"></span>아주좋아요
+
+              </p>
+
+      <p style="margin-bottom:10px;">
+
+        <span class="pc_wr_regist_dt_wrap">작성일 : 2026.12.02</span>
+
+
+
+
+
+        
+
+      </p>
+
+      <p style='margin-bottom:20px;'><span style='background:#f7f7f7;padding:5px 20px;border-radius:50px;'>선택한 약정 : 셀프관리_7년약정</span></p>      <div style="margin-bottom:10px;text-align:left">
+
+
+
+        <span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">제품만족</span><span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">상담만족</span><span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">빠른설치</span>
+
+      </div>
+
+      <div >
+
+        <p class="dcText">여름에 얼음 얼리는 게 일이라 바꿨는데 신세계네요. 작은 체구에서 어떻게 이렇게 넉넉하게 얼음이 나오는지 신기해요. 시원한 물도 4단계로 골라 마실 수 있어 좋아요!​</p>
+
+              </div>
+
+    </div>
+
+    <div class="dcThumb">
+
+          </div>
+
+  </li>
+
+    <li>
+
+    <p style="width:80px;height:75px;background:#eee;border-radius: 50px;line-height:75px;text-align:center;margin-right:20px;margin-bottom:135px;">박*철</p>
+
+    <div class="dcReviewCon">
+
+      <p style="padding:10px 0;">위생관리를 따로 안해도 돼서 좋아요                  </p>
+
+      <p class="dcStarScore" style="float:left;margin-right:10px;">
+
+                <span class="dcIcoStar5"></span>아주좋아요
+
+              </p>
+
+      <p style="margin-bottom:10px;">
+
+        <span class="pc_wr_regist_dt_wrap">작성일 : 2026.12.02</span>
+
+
+
+
+
+        
+
+      </p>
+
+      <p style='margin-bottom:20px;'><span style='background:#f7f7f7;padding:5px 20px;border-radius:50px;'>선택한 약정 : 셀프관리_6년약정</span></p>      <div style="margin-bottom:10px;text-align:left">
+
+
+
+        <span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">제품만족</span>
+
+      </div>
+
+      <div >
+
+        <p class="dcText">위생 관리에 예민한 편인데 알아서 전해수로 세척하고 UV로 살균해주니 믿음이 가요. 디자인도 군더더기 없이 깔끔해서 주방 분위기가 한층 화사해졌습니다.​</p>
+
+              </div>
+
+    </div>
+
+    <div class="dcThumb">
+
+          </div>
+
+  </li>
+
+    <li>
+
+    <p style="width:80px;height:75px;background:#eee;border-radius: 50px;line-height:75px;text-align:center;margin-right:20px;margin-bottom:135px;">강*주</p>
+
+    <div class="dcReviewCon">
+
+      <p style="padding:10px 0;">기존에 사용하던 제품보다                  </p>
+
+      <p class="dcStarScore" style="float:left;margin-right:10px;">
+
+                <span class="dcIcoStar5"></span>아주좋아요
+
+              </p>
+
+      <p style="margin-bottom:10px;">
+
+        <span class="pc_wr_regist_dt_wrap">작성일 : 2026.12.02</span>
+
+
+
+
+
+        
+
+      </p>
+
+      <p style='margin-bottom:20px;'><span style='background:#f7f7f7;padding:5px 20px;border-radius:50px;'>선택한 약정 : 셀프관리_5년약정_타사보상</span></p>      <div style="margin-bottom:10px;text-align:left">
+
+
+
+        <span style="padding:2px 3px;margin-right:2px;border: 1px solid #79a6ea;color:#79a6ea;font-size:11px;border-radius: 5px;">제품만족</span>
+
+      </div>
+
+      <div >
+
+        <p class="dcText">기존에 사용하던 제품보다 훨씬 만족스럽습니다물 나오는 속도도 빠르고 조작도 직관적이라 가족 모두 쉽게 사용하고 있어요 특히 온수가 뜨거워서 정말 마음에 듭니다 </p>
+
+              </div>
+
+    </div>
+
+    <div class="dcThumb">
+
+          </div>
+
+  </li>
+
   </ul>
+
 <style>
+
 .pull {position:relative; margin: 50px 0; padding: 10px 20px; width:100%; border-radius: 0 10px 10px 10px; background-color: #f7f9fa;font-size:0.8em}
+
 .pull:after {content:""; position: absolute; top: 0px; left: -20px; border-right: 30px solid #f7f9fa; border-top: 0px solid transparent; border-bottom: 20px solid transparent;}
+
 </style>
-<div class="dcPager"></div>
+
+
+
+
 

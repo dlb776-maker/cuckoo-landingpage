@@ -112,6 +112,33 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', today); else today();
 
+  // Delivery dates: the server printed "ships tomorrow, installed the day after" (Sundays skipped) at request time; the
+  // saved copy froze them at the crawl date. Same rule, computed from today.
+  function delivery() {
+    var W = '일월화수목금토';
+    function next(d) { var n = new Date(d); n.setDate(n.getDate() + 1); if (n.getDay() === 0) n.setDate(n.getDate() + 1); return n; }
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    function full(d) { return two(d.getMonth() + 1) + '월' + two(d.getDate()) + '일(' + W.charAt(d.getDay()) + ')'; }
+    var ship = next(new Date()), inst = next(ship);
+    var FULL = /\d{1,2}월\d{1,2}일\([일월화수목금토]\)/, DAY = /\d{1,2}일\([일월화수목금토]\)/;
+    Array.prototype.forEach.call(document.querySelectorAll('.baesong_wrap'), function (box) {
+      var ps = box.querySelectorAll('p'), i, n, c;
+      for (i = 0; i < ps.length; i++) {
+        for (n = 0; n < ps[i].childNodes.length; n++) {  // the shipping date is a bare text node, the install dates sit in spans
+          c = ps[i].childNodes[n];
+          if (c.nodeType === 3 && FULL.test(c.nodeValue)) c.nodeValue = c.nodeValue.replace(FULL, full(ship));
+        }
+      }
+      Array.prototype.forEach.call(box.querySelectorAll('span'), function (sp) {
+        if (!sp.children.length && FULL.test(sp.textContent)) sp.textContent = sp.textContent.replace(FULL, full(inst));
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('p.baesong span'), function (sp) {
+      if (DAY.test(sp.textContent)) sp.textContent = sp.textContent.replace(DAY, two(inst.getDate()) + '일(' + W.charAt(inst.getDay()) + ')');
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', delivery); else delivery();
+
   // a list with a single product has nothing to sort: the buttons only looked broken
   function loneList() {
     var w = document.querySelector('.ProdListWrap'), bar = document.querySelector('.list_sort');

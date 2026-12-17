@@ -46,7 +46,7 @@ def product(no, html):
     return no, len(terms)
 
 pages = {}
-for f in glob.glob(os.path.join(ROOT, 'user', 'product_detail?product_no=*.html')):
+for f in glob.glob(os.path.join(ROOT, 'user', 'product_detail[?？]product_no=*.html')):  # '？' is how Windows stores '?'
     no = re.search(r'product_no=([0-9-]+)', f)[1]
     pages.setdefault(no, open(f, encoding='utf-8').read())
 with ThreadPoolExecutor(6) as ex:

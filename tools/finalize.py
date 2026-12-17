@@ -78,12 +78,14 @@ FIXES = [
     (re.compile(r'쿠쿠홈시스은\(는\)'), '주식회사 파이브스톤은(는)'),
 ]
 
+QM = '？' if os.name == 'nt' else '?'  # Windows cannot store '?' in a file name; the mirror uses a fullwidth one there
+
 def local_path(path):
     """Site path -> file path inside DST (wget naming), or None."""
     p = unquote(path.replace('&amp;', '&')).split('#')[0]
     p = p.rstrip('/') or '/user'
     for cand in (p.lstrip('/') + '.html', p.lstrip('/')):
-        if os.path.isfile(os.path.join(DST, cand)):
+        if os.path.isfile(os.path.join(DST, cand.replace('?', QM))):
             return cand
     return None
 
@@ -173,8 +175,8 @@ shutil.copytree(SRC, DST)
 # wget saved query-string assets as 'x.css?v.css'; pages that request 'x.css?v' get served 'x.css'
 for d, _, fs in os.walk(DST):
     for f in fs:
-        if '?' in f and not f.startswith(('review', 'product_', 'ajax_', 'detail', 'sub3011')):
-            plain = os.path.join(d, f.split('?')[0])
+        if QM in f and not f.startswith(('review', 'product_', 'ajax_', 'detail', 'sub3011')):
+            plain = os.path.join(d, f.split(QM)[0])
             if not os.path.exists(plain):
                 shutil.copyfile(os.path.join(d, f), plain)
 for f in os.listdir(os.path.join(DST, 'ext')):
@@ -182,10 +184,12 @@ for f in os.listdir(os.path.join(DST, 'ext')):
         os.remove(os.path.join(DST, 'ext', f))
 shutil.copyfile(os.path.join(DST, 'user.html'), os.path.join(DST, 'index.html'))
 shutil.copyfile(os.path.join(DST, 'favicon.ico'), os.path.join(DST, 'favicon.png'))
-os.remove(os.path.join(DST, 'user/review/view'))
-os.remove(os.path.join(DST, 'user/sub4020/edit_btob.html'))  # empty wget artifact
-for f in ('user/board/lists/board_cd/faqs.html', 'user/board/lists/board_cd/reviews.html', 'user/board/write/board_cd/news.html'):
-    os.remove(os.path.join(DST, f))  # members-only on the original: only a login alert + redirect, nothing links here
+# 'user/review/view' is a stray wget copy without .html, never linked; edit_btob is an empty wget artifact; the boards were
+# members-only on the original (only a login alert + redirect, nothing links here)
+for f in ('user/review/view', 'user/sub4020/edit_btob.html', 'user/board/lists/board_cd/faqs.html',
+          'user/board/lists/board_cd/reviews.html', 'user/board/write/board_cd/news.html'):
+    if os.path.isfile(os.path.join(DST, f)):
+        os.remove(os.path.join(DST, f))
 shutil.copyfile(os.path.join(os.path.dirname(__file__), '404.html'), os.path.join(DST, '404.html'))  # stray wget copy without .html, never linked
 shutil.copyfile(os.path.join(os.path.dirname(__file__), 'mock.js'), os.path.join(DST, 'common/js/mock.js'))
 for js in ('consult.js', 'catalog.js'):
@@ -201,10 +205,12 @@ for d, _, fs in os.walk(DST):
             s = open(p, encoding='utf-8', errors='surrogateescape').read()
             t = transform(s, f.endswith('.html'))
             if t != s:
-                open(p, 'w', encoding='utf-8', errors='surrogateescape').write(t)
+                open(p, 'w', encoding='utf-8', errors='surrogateescape', newline='').write(t)
                 n += 1
 print('files changed', n)
 import review_fixes  # second review round: tools/review_fixes.py
 print('review fixes: changed %d files, removed %d' % review_fixes.apply(DST))
+import review_fixes3  # third review round: tools/review_fixes3.py
+print('review fixes 3: changed %d files, removed %d' % review_fixes3.apply(DST))
 for k, v in sorted(unresolved.items(), key=lambda x: -x[1]):
     print('UNRESOLVED', v, k)
