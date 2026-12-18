@@ -10,7 +10,7 @@ PHONE = '070-8652-7471'
 BLOCK = re.compile(r"^/user/(sub3011/|login|logout|join|member|main/edit_request|cs_review|product_search|product_detail/(ajax_mms_send|ajax_rev_date_change|ajax_rev_input_html|ajax_ord_input_html)|prod_sms|.*ajsx|admin)|^/admin|^/user/sub4020/|^/user/sub4015/")
 
 FOOTER = '''<p class="dcAddr02">
-              주식회사 파이브스톤 &nbsp; / &nbsp; 06568 &nbsp; 서울 서초구 동광로12가길 3 5층 (방배동, 인재빌딩)<br/>
+              주식회사 파이브스톤 &nbsp; / &nbsp; 서울특별시 서초구 동광로 15-1, 2층 (방배동)<br/>
               사업자번호 :&nbsp;108-86-16983 &nbsp;&nbsp; 통신판매번호 :&nbsp;2022-서울서초-0664<br/>
               대표자 :&nbsp;신성연 &nbsp;&nbsp; 대표번호 :&nbsp;070-8652-7471<br/>
               E-MAIL : shin299fa@naver.com&nbsp;&nbsp; 전화번호 :&nbsp;070-8652-7471
@@ -40,8 +40,8 @@ TEXT = [
     ('2015-Gwangsan-gu, Gwangju-0047 호', '2022-서울서초-0664'),
     ('kim jinyong', '신성연'), ('kim ju hyeon', '신성연'),
     ('daonhomesys@naver.com', 'shin299fa@naver.com'),
-    ('75, Sudeung-ro 123beon-gil, Gwangsan-gu, Gwangju, Republic of korea', '서울 서초구 동광로12가길 3 5층 (방배동, 인재빌딩)'),
-    ('328, Imbangul-daero, Gwangsan-gu, Gwangju, Republic of Korea', '서울 서초구 동광로12가길 3 5층 (방배동, 인재빌딩)'),
+    ('75, Sudeung-ro 123beon-gil, Gwangsan-gu, Gwangju, Republic of korea', '서울특별시 서초구 동광로 15-1, 2층 (방배동)'),
+    ('328, Imbangul-daero, Gwangsan-gu, Gwangju, Republic of Korea', '서울특별시 서초구 동광로 15-1, 2층 (방배동)'),
 ]
 
 # Cuckoo certification review fixes

@@ -152,7 +152,7 @@
       if (kind === 'order') {
         body += '<label for="cs-birth">주민번호 (앞 6자리 + 뒤 1자리)</label><div class="cs-row"><input type="text" id="cs-birth" maxlength="6" inputmode="numeric" placeholder="생년월일 6자리" autocomplete="off">' +
           '<input type="text" id="cs-sex" maxlength="1" inputmode="numeric" placeholder="뒤 첫 1자리" autocomplete="off" style="flex:0 0 110px"></div>' +
-          '<label for="cs-area">설치주소 *</label><input type="text" id="cs-area" maxlength="100" placeholder="예) 서울 서초구 동광로12가길 3, 101동 101호" autocomplete="street-address">' +
+          '<label for="cs-area">설치주소 *</label><input type="text" id="cs-area" maxlength="100" placeholder="예) 서울 서초구 방배로 00, 101동 101호" autocomplete="street-address">' +
           '<label for="cs-combi">결합하실 제품</label><input type="text" id="cs-combi" maxlength="60" placeholder="결합을 원하시면 제품명을 적어주세요 (예: 비데)">';
       } else {
         body += '<label for="cs-sido">설치 지역</label><div class="cs-row"><select id="cs-sido">' + opt('', '시도 선택') + SIDO.map(function (s) { return opt(s, s); }).join('') + '</select>' +
